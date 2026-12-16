@@ -20,15 +20,17 @@ My voxel game uses voxel raymarching to render detailed scened with good perform
 The unshaded rendering of the bistro scene shown below takes ~2.3 ms at 1080p on my RTX 3060 (8GB) and ~11.3 ms at 1080p on my M2 Macbook Air. I'm still working on performant shading with ReSTIR, which you can see on the screenshot!
 
 I've also developed a full [voxelizer](https://github.com/szostid/voxquant) for voxelizing triangle scenes.
-
 <br clear="right" />
 
 ### The engine
 The engine is based on a unique idea - imagine every part of the game as a replaceable mod that just implements some interface. If a player doesn't like some part of the game, he can just replace that part of it with another mod that fulfills the same interface - e.g. let's say the game has an inventory system where the items you can store depend on their weight, and you don't like it - well, you can replace it with an inventory system where the items you can store depend on their volume, or amount.
 
-The mods are either `.dll/.so/.dylib` shared library objects, or `.wasm` webassembly files, and are loaded by one of my other projects - a plugin runtime. The runtime automatically links host functions, automatically cross-links interfaces of plugins and manages execution of the plugins. `WASM` plugins are fully sandboxed, and are fully safe, so loading foreign modifications can be fully safe if the user wishes - the [wasmer](https://github.com/wasmerio/wasmer) library is used to compile the plugins to native code, so that they execute at near-native speeds. Shared library plugins are marginally faster, but unsafe to use.
+The mods are either `.dll/.so/.dylib` shared library objects, or `.wasm` webassembly files, and are loaded by one of my other projects - a plugin runtime. The runtime automatically links host functions, automatically cross-links interfaces of plugins and manages execution of the plugins. `WASM` plugins are fully sandboxed, and are fully safe, so loading foreign modifications can be fully safe if the user wishes - the [wasmer](https://github.com/wasmerio/wasmer) library is used to compile the plugins to native code, so that they execute at near-native speeds. Shared library plugins are marginally faster, but unsafe to use. I've already implemented multithreading for both runtimes natively but im working on adding it to the browser environment.
 
 The engine uses WebGPU for rendering, so it works on any system, and it can compile to work in the browser too, thanks to my networking library.
+
+<details>
+<summary><h2>See my other projects here!</h2></summary>
 
 ## My traffic simulation project
 <img width="50%" align="right" alt="traffic simulation game" src="https://github.com/user-attachments/assets/308fb9d4-04cb-4d15-87a9-cd9b493781d0" />
@@ -39,7 +41,6 @@ The road building tools are quite advanced already, you can do quite a lot of co
 
 <br clear="right" />
 
-## My other projects
 ### Operating system
 <img width="50%" align="right" alt="os screenshot" src="https://github.com/user-attachments/assets/d03167e4-5dc4-48ad-91cb-2e20a3cb7cd4" />
 
@@ -59,7 +60,5 @@ I've developed a crate which allows the user to write [WGSL](https://en.wikipedi
 I've also mirrored all the built-in WGSL, and the macro preserves tokens well enough for the IDE to fully associate usages of built-in functions with their definitions, so the user can actually look up documentations of built-in function straight in the editor, with just the `rust-analyzer` extension. This also allows syntax highlighting to work very well, so the syntax coloring is exactly the same as it would be in Rust. Here's an example of such code, from my voxel game project (this actually uses the Rust translation):
 
 <br clear="right" />
-
-
-#### WebRTC-based networking library for game engines
-I've also written a netoworking library based on [WebRTC](https://github.com/webrtc-rs/webrtc) for my game engine. It is based on the client-server architecture rather than peer-to-peer like WebRTC usually is (it still does use peer-to-peer connections though, it's WebRTC). Thanks to WebRTC, it can connect to any device on any network without any issues. Unlike the `webrtc` rust crate, this can compile for `wasm32` too, so it works in the browser!
+  
+</details>
